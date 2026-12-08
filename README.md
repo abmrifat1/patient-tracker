@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Patients Tracker - Admin Portal 🩺
 
-## Getting Started
+A modern, fully responsive Admin Dashboard for managing Patients and their condition. Built as an assignment project using Next.js, Redux Toolkit, and Tailwind CSS.
 
-First, run the development server:
+## 🔗 Live Demo
+- **Live URL:** https://patient-tracker-pi.vercel.app/dashboard
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## 🔐 Static Credentials (For Testing)
+To access the dashboard, use the following credentials on the login page:
+- **Email:** `admin@asgarali.com`
+- **Password:** `123456`
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## ✨ Key Features
+- **Authentication & Route Protection:** Client-side authentication using Redux and `AuthGuard`. Unauthenticated users are redirected to `/login`, and authenticated users cannot access `/login` (redirected to `/dashboard`).
+- **State Management & Persistence:** Uses Redux Toolkit for state management. All data (auth state and patient list) is automatically persisted to `localStorage`, ensuring data isn't lost on page reload.
+- **CRUD Operations:** 
+  - Add patients via a validated form.
+  - View the list of patients.
+  - Delete patient with a smooth, custom confirmation modal.
+- **Form Validation:** Strict schema-based validation using `Zod` and `React Hook Form`.
+- **Pagination:** The patient list is paginated to show 10 items per page for better UX.
+- **Theme Switcher:** Toggle between **Light** and **Blue (Dark)** themes seamlessly. The theme is also saved in `localStorage`.
+- **Responsive Design:** Fully responsive layout. On mobile devices, the sidebar hides into a hamburger menu with an overlay backdrop, and the grid layout adjusts automatically.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🛠️ Tech Stack
+- **Framework:** Next.js (App Router)
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS (v4)
+- **State Management:** Redux Toolkit & React-Redux
+- **Form Handling:** React Hook Form
+- **Validation:** Zod + @hookform/resolvers
+- **Icons:** Lucide React
+- **Utility:** UUID (for generating unique IDs)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🚀 Getting Started (Local Setup)
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. **Clone the repository:**
+   ```bash
+   git clone <your-github-repo-link>
+   cd patient-tracker
+   ```
+2. **Install dependencies:**
+    ```bash
+    npm install
+    ```
+3. **Run the development server:**
+    ```bash
+    npm run dev
+    ```
+4. **Open in browser:**
+    Open http://localhost:3000 with your browser to see the result.
