@@ -5,6 +5,7 @@ import { RootState } from '../store';
 import { deletePatient } from '../store/slices/patientSlice';
 import { Trash2 } from 'lucide-react';
 import { Patient } from '../types';
+import DeleteModal from './DeleteModal';
 
 export default function PatientList() {
   const patients = useSelector((state: RootState) => state?.patients?.patients);
@@ -18,6 +19,13 @@ export default function PatientList() {
   const indexOfFirstItem = indexOfLastItem - itemsPerPage;
   const currentItems = patients?.slice(indexOfFirstItem, indexOfLastItem);
   const totalPages = Math.ceil(patients?.length / itemsPerPage);
+
+  const handleDelete = () => {
+    if (deleteTarget) {
+      dispatch(deletePatient(deleteTarget.id));
+      setDeleteTarget(null);
+    }
+  };
 
   return (
     <div className="bg-bgCard p-6 rounded-2xl border border-borderColor shadow-sm flex flex-col h-full">
@@ -69,6 +77,13 @@ export default function PatientList() {
           </div>
         </div>
       )}
+
+      <DeleteModal
+        isOpen={!!deleteTarget}
+        onClose={() => setDeleteTarget(null)}
+        onConfirm={handleDelete}
+        name={deleteTarget?.name || ''}
+      />
     </div>
   );
 }
