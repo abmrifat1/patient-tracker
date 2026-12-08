@@ -6,6 +6,7 @@ import { useDispatch } from 'react-redux';
 import { logout } from '../store/slices/authSlice';
 import { Hospital, LayoutDashboard, LogOut, Menu, X } from 'lucide-react';
 import AuthGuard from '../components/AuthGuard';
+import ThemeSwitcher from '../components/ThemeSwitcher';
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -47,6 +48,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
               <h1 className="font-semibold text-lg hidden sm:block">Admin Portal</h1>
             </div>
             <div className="flex items-center gap-4">
+              <ThemeSwitcher />
               <div className="flex items-center gap-2">
                 <div className="w-8 h-8 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center font-bold">A</div>
                 <div className="hidden sm:block text-sm">
