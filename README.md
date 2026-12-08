@@ -3,7 +3,7 @@
 A modern, fully responsive Admin Dashboard for managing Patients and their condition. Built as an assignment project using Next.js, Redux Toolkit, and Tailwind CSS.
 
 ## 🔗 Live Demo
-- **Live URL:** https://patient-tracker-pi.vercel.app/dashboard
+- **Live URL:** https://patient-tracker-pi.vercel.app
 
 ## 🔐 Static Credentials (For Testing)
 To access the dashboard, use the following credentials on the login page:
