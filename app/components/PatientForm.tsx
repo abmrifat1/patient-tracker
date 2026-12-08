@@ -21,7 +21,7 @@ export default function PatientForm() {
   const dispatch = useDispatch();
   const { register, handleSubmit, reset, formState: { errors } } = useForm<FormData>({
     resolver: zodResolver(schema),
-    defaultValues: { isActive: false },
+    defaultValues: { isActive: true },
   });
 
   const onSubmit = (data: FormData) => {

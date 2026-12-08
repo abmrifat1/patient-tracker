@@ -1,5 +1,6 @@
 'use client';
 import PatientForm from "../components/PatientForm";
+import PatientList from "../components/PatientList";
 
 export default function DashboardPage() {
   return (
@@ -14,7 +15,7 @@ export default function DashboardPage() {
           <PatientForm />
         </div>
         <div className="lg:col-span-2">
-          <p>Patient list</p>
+          <PatientList />
         </div>
       </div>
     </div>
