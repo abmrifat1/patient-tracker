@@ -26,8 +26,21 @@ export default function ThemeSwitcher() {
       </button>
       {isOpen && (
         <div className="absolute right-0 mt-2 w-32 bg-bgCard border border-borderColor rounded-lg shadow-lg z-50 p-2">
-          <button onClick={() => changeTheme('light')} className={`block w-full text-left px-3 py-1.5 text-sm rounded-md ${theme === 'light' ? 'bg-primary text-white' : 'hover:bg-gray-100 dark:hover:bg-slate-700'}`}>Light</button>
-          <button onClick={() => changeTheme('blue')} className={`block w-full text-left px-3 py-1.5 text-sm rounded-md mt-1 ${theme === 'blue' ? 'bg-primary text-white' : 'hover:bg-gray-100 dark:hover:bg-slate-700'}`}>Blue</button>
+          <button
+            onClick={() => changeTheme('light')}
+            className={`flex items-center w-full text-left px-3 py-1.5 text-sm rounded-md ${theme === 'light' ? 'bg-primary text-white' : 'hover:bg-slate-700/50'}`}
+          >
+            <span className="w-3.5 h-3.5 rounded-full bg-[#f8fafc] border border-slate-300 mr-2 shrink-0"></span>
+            Light
+          </button>
+
+          <button
+            onClick={() => changeTheme('blue')}
+            className={`flex items-center w-full text-left px-3 py-1.5 text-sm rounded-md mt-1 ${theme === 'blue' ? 'bg-gray-500 text-white' : 'hover:bg-slate-200/50'}`}
+          >
+            <span className="w-3.5 h-3.5 rounded-full bg-[#3b82f6] border border-slate-100 mr-2 shrink-0"></span>
+            Blue
+          </button>
         </div>
       )}
     </div>

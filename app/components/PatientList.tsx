@@ -1,15 +1,18 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { RootState } from '../store';
 import { deletePatient } from '../store/slices/patientSlice';
 import { Trash2 } from 'lucide-react';
 import { Patient } from '../types';
 import DeleteModal from './DeleteModal';
+import { X } from 'lucide-react';
 
 export default function PatientList() {
   const patients = useSelector((state: RootState) => state?.patients?.patients);
   const dispatch = useDispatch();
+
+  const [toast, setToast] = useState<{ show: boolean; message: string }>({ show: false, message: '' });
 
   const [currentPage, setCurrentPage] = useState(1);
   const [deleteTarget, setDeleteTarget] = useState<Patient | null>(null);
@@ -20,15 +23,36 @@ export default function PatientList() {
   const currentItems = patients?.slice(indexOfFirstItem, indexOfLastItem);
   const totalPages = Math.ceil(patients?.length / itemsPerPage);
 
+  useEffect(() => {
+    if (toast.show) {
+      const timer = setTimeout(() => {
+        setToast({ show: false, message: '' });
+      }, 3000);
+      return () => clearTimeout(timer);
+    }
+  }, [toast.show]);
+
   const handleDelete = () => {
     if (deleteTarget) {
       dispatch(deletePatient(deleteTarget.id));
       setDeleteTarget(null);
+      setToast({
+        show: true,
+        message: 'Patient is deleted successfully.'
+      });
     }
   };
 
   return (
     <div className="bg-bgCard p-6 rounded-2xl border border-borderColor shadow-sm flex flex-col h-full">
+      {toast?.show && (
+        <div className="absolute top-6 right-6 bg-green-500 text-white px-4 py-3 rounded-lg shadow-lg flex items-center gap-3 animate-in fade-in slide-in-from-top-5 duration-300 z-50">
+          <span className="text-sm font-medium">{toast?.message}</span>
+          <button onClick={() => setToast({ show: false, message: '' })} className="hover:bg-red-600 p-1 rounded-md transition">
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+      )}
       <h2 className="text-lg font-bold mb-4">Patients List ({patients?.length})</h2>
 
       <div className="flex-1 overflow-x-auto">

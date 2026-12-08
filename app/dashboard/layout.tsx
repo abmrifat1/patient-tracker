@@ -21,6 +21,12 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   return (
     <AuthGuard>
       <div className="flex h-screen bg-bgMain text-textMain overflow-hidden">
+        {isMobileMenuOpen && (
+          <div
+            className="fixed inset-0 bg-black/50 z-40 md:hidden"
+            onClick={() => setIsMobileMenuOpen(false)}
+          />
+        )}
         <aside className={`w-64 bg-[#0f172a] text-white flex-shrink-0 flex flex-col fixed md:relative h-full z-50 transition-transform ${isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}`}>
           <div className="p-4 flex items-center justify-between md:justify-start gap-2 border-b border-slate-700">
             <div className="flex items-center gap-2">
