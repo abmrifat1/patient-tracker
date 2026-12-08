@@ -1,4 +1,5 @@
 'use client';
+import PatientForm from "../components/PatientForm";
 
 export default function DashboardPage() {
   return (
@@ -10,7 +11,7 @@ export default function DashboardPage() {
 
       <div className="flex flex-col lg:grid lg:grid-cols-3 gap-6 flex-1">
         <div className="lg:col-span-1">
-          <p>Form</p>
+          <PatientForm />
         </div>
         <div className="lg:col-span-2">
           <p>Patient list</p>

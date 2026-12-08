@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { login } from '../store/slices/authSlice';
 import { Hospital } from 'lucide-react';
 import { X } from 'lucide-react';
-import AuthGuard from '../components/AuthGuard';
+import AuthGuard from '../components/shared/AuthGuard';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');

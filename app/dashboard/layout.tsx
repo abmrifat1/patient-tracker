@@ -5,8 +5,8 @@ import { useRouter } from 'next/navigation';
 import { useDispatch } from 'react-redux';
 import { logout } from '../store/slices/authSlice';
 import { Hospital, LayoutDashboard, LogOut, Menu, X } from 'lucide-react';
-import AuthGuard from '../components/AuthGuard';
-import ThemeSwitcher from '../components/ThemeSwitcher';
+import AuthGuard from '../components/shared/AuthGuard';
+import ThemeSwitcher from '../components/shared/ThemeSwitcher';
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
